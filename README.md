@@ -1,80 +1,185 @@
-# Supermarket Sales Analysis — Data Analytics with AI
+<div align="center">
 
-**Internship:** AICTE | IBM SkillsBuild Data Analytics with AI Internship Program 2026
-**Organization:** BharatCares (in collaboration with IBM)
-**Focus Topic:** Data Analytics with AI — Foundation to Implementation
-**Deliverable:** Masterclass 4 project — "Supermarket Sales Analysis"
+# 🛒 Supermarket Sales Analysis
 
-## Project Overview
+### 📊 Data Analytics + Machine Learning + AI Insights
 
-This project analyzes supermarket transaction data to uncover sales trends,
-customer behaviour, and business insights, then applies two AI/ML techniques
-on top of the analysis:
+**An end-to-end data analytics project exploring supermarket sales, customer behavior, product performance, and predictive insights.**
 
-1. **Sales Prediction** — a Linear Regression model that predicts transaction
-   value from price, quantity, time, branch, product line, and customer type.
-2. **Customer Segmentation** — K-Means clustering that groups customers into
-   Budget / Regular / High-Value segments based on spend, quantity, and rating.
+<br>
 
-## Folder Structure
+[![Python](https://img.shields.io/badge/Python-3.x-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![Pandas](https://img.shields.io/badge/Pandas-Data%20Analysis-150458?style=for-the-badge&logo=pandas&logoColor=white)](https://pandas.pydata.org/)
+[![Scikit Learn](https://img.shields.io/badge/Scikit--Learn-Machine%20Learning-F7931E?style=for-the-badge&logo=scikit-learn&logoColor=white)](https://scikit-learn.org/)
+[![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-F37626?style=for-the-badge&logo=jupyter&logoColor=white)](https://jupyter.org/)
+[![Matplotlib](https://img.shields.io/badge/Matplotlib-Visualization-11557C?style=for-the-badge)](https://matplotlib.org/)
+[![Seaborn](https://img.shields.io/badge/Seaborn-Visualization-4C72B0?style=for-the-badge)](https://seaborn.pydata.org/)
 
-```
-Supermarket_Sales_Analysis_DA_Project/
-├── data/
-│   ├── supermarket_sales.csv          # raw generated dataset (1000 transactions)
-│   └── supermarket_sales_clean.csv    # cleaned dataset (after src/eda_analysis.py)
-├── src/
-│   ├── generate_data.py               # creates the dataset
-│   ├── eda_analysis.py                # cleaning + exploratory data analysis
-│   ├── ai_insights.py                 # regression + clustering models
-│   └── build_notebook.py              # (dev-only) builds the notebook programmatically
-├── notebooks/
-│   └── Supermarket_Sales_Analysis.ipynb   # full pipeline, already executed with outputs
-├── outputs/
-│   ├── charts/                        # 9 PNG charts from EDA + AI insights
-│   ├── summary_stats.csv
-│   ├── model_metrics.txt              # regression + clustering results
-│   └── customer_segments.csv
-├── report/
-│   └── Supermarket_Sales_Analysis_Report.pdf   # written project report
-├── requirements.txt
-└── README.md
-```
+<br>
 
-## How to Run
+![GitHub repo size](https://img.shields.io/github/repo-size/VipinBhardwaj-07/Supermarket-Sales-Analysis?style=flat-square)
+![GitHub stars](https://img.shields.io/github/stars/VipinBhardwaj-07/Supermarket-Sales-Analysis?style=flat-square)
+![GitHub last commit](https://img.shields.io/github/last-commit/VipinBhardwaj-07/Supermarket-Sales-Analysis?style=flat-square)
 
-```bash
-pip install -r requirements.txt
+</div>
 
-python src/generate_data.py      # creates data/supermarket_sales.csv
-python src/eda_analysis.py       # cleans data, produces charts 01–07
-python src/ai_insights.py        # produces charts 08–09, model_metrics.txt
+---
 
-# Or just open and re-run the full notebook:
-jupyter notebook notebooks/Supermarket_Sales_Analysis.ipynb
-```
+## 📌 Table of Contents
 
-The notebook in `notebooks/` is already executed, so you can open it and see
-every chart and result without re-running anything.
+- [📖 About the Project](#-about-the-project)
+- [🎯 Project Objectives](#-project-objectives)
+- [✨ Key Highlights](#-key-highlights)
+- [📊 Dataset](#-dataset)
+- [🧰 Tech Stack](#-tech-stack)
+- [🔍 Analysis Performed](#-analysis-performed)
+- [🤖 Machine Learning](#-machine-learning)
+- [📈 Key Results](#-key-results)
+- [📊 Visualizations](#-visualizations)
+- [📁 Project Structure](#-project-structure)
+- [⚙️ Installation & Setup](#️-installation--setup)
+- [🚀 How to Run](#-how-to-run)
+- [📄 Project Report](#-project-report)
+- [🎓 Internship Context](#-internship-context)
+- [👨‍💻 Author](#-author)
 
-## Key Results
+---
 
-- Regression model: **R² ≈ 0.89**, MAE ≈ ₹54 — price and quantity are the
-  strongest predictors of transaction value.
-- Three customer segments identified: **Budget, Regular, High-Value**, with
-  High-Value customers spending over 3x the Budget segment on average.
-- **Branch B (Mumbai)** leads in total sales; **evening hours** are peak
-  shopping time; **Member** customers outspend Normal customers.
+# 📖 About the Project
 
-Full findings and recommendations are in `report/Supermarket_Sales_Analysis_Report.pdf`
-and in Section 5 of the notebook.
+**Supermarket Sales Analysis** is an end-to-end **Data Analytics with AI** project developed to analyze supermarket transaction data and transform raw sales records into meaningful business insights.
 
-## Note on the Dataset
+The project follows a complete analytics workflow:
 
-The dataset is synthetically generated (`src/generate_data.py`, seeded for
-reproducibility) to resemble a realistic multi-branch supermarket sales log,
-since the original workbook dataset from the internship wasn't available in
-this workspace. Swap in the actual `Supermarket Sales Analysis DA project`
-dataset from the course Drive link and re-run the same scripts/notebook if
-you'd like the analysis on the official data instead — the pipeline is
-written generically (same column names) to make that a drop-in replacement.
+> **Raw Data → Data Cleaning → Exploratory Data Analysis → Visualization → Machine Learning → Customer Segmentation → Business Insights**
+
+The analysis focuses on:
+
+- 🛍️ Product performance
+- 🏪 Branch-wise sales
+- 📅 Sales trends
+- ⏰ Peak shopping hours
+- 👥 Customer behavior
+- 💳 Payment preferences
+- 📈 Sales prediction
+- 🎯 Customer segmentation
+
+The project also demonstrates how **Machine Learning can be integrated into a traditional data analytics workflow**.
+
+---
+
+# 🎯 Project Objectives
+
+The main objectives of this project are:
+
+1. Clean and prepare supermarket transaction data.
+2. Perform exploratory data analysis (EDA).
+3. Identify important sales and customer trends.
+4. Visualize business performance through meaningful charts.
+5. Build a machine learning model to predict sales.
+6. Segment customers using K-Means clustering.
+7. Generate actionable business insights.
+8. Present the complete analysis through a Jupyter Notebook and PDF report.
+
+---
+
+# ✨ Key Highlights
+
+| Feature | Description |
+|---|---|
+| 🧹 Data Cleaning | Duplicate removal, missing-value handling and feature preparation |
+| 📊 EDA | Sales, customers, products, branches and time-based analysis |
+| 📈 Visualization | 9 analytical charts |
+| 🤖 Sales Prediction | Linear Regression |
+| 🎯 Customer Segmentation | K-Means Clustering |
+| 📓 Notebook | Complete executed analysis |
+| 📄 Report | Detailed PDF project report |
+| 🔁 Reproducible | Scripts included to regenerate analysis |
+
+---
+
+# 📊 Dataset
+
+The project uses a **synthetically generated supermarket transaction dataset** containing:
+
+### Dataset Size
+
+- **1,000 transactions**
+- Multiple supermarket branches
+- Multiple product categories
+- Member and Normal customers
+- Multiple payment methods
+- Transaction dates and hours
+
+### Important Features
+
+| Feature | Description |
+|---|---|
+| `invoice_id` | Unique transaction identifier |
+| `branch` | Supermarket branch |
+| `city` | City/location |
+| `customer_type` | Member or Normal |
+| `gender` | Customer gender |
+| `product_line` | Product category |
+| `unit_price` | Price per unit |
+| `quantity` | Quantity purchased |
+| `sales` | Total transaction value |
+| `date` | Transaction date |
+| `hour` | Transaction hour |
+| `payment_method` | Payment method |
+| `rating` | Customer rating |
+
+> **Note:** The dataset is synthetically generated using `src/generate_data.py` for reproducibility. The project pipeline is designed so that a compatible official dataset can be substituted and analyzed using the same workflow.
+
+---
+
+# 🧰 Tech Stack
+
+### Programming
+
+- 🐍 Python
+
+### Data Analysis
+
+- Pandas
+- NumPy
+
+### Data Visualization
+
+- Matplotlib
+- Seaborn
+
+### Machine Learning
+
+- Scikit-learn
+- Linear Regression
+- K-Means Clustering
+- StandardScaler
+- One-Hot Encoding
+
+### Development & Documentation
+
+- Jupyter Notebook
+- Git
+- GitHub
+- PDF Report
+
+---
+
+# 🔍 Analysis Performed
+
+## 1️⃣ Data Cleaning
+
+The dataset was prepared through:
+
+- Duplicate removal
+- Missing-value treatment
+- Date conversion
+- Gender standardization
+- Feature engineering
+- Statistical summary generation
+
+The cleaned dataset is saved as:
+
+```text
+data/supermarket_sales_clean.csv
