@@ -13,6 +13,7 @@ Outputs:
     outputs/summary_stats.csv
 """
 
+from paths import DATA, OUTPUTS, CHARTS
 import pandas as pd
 import matplotlib
 matplotlib.use("Agg")
@@ -22,7 +23,7 @@ import seaborn as sns
 sns.set_theme(style="whitegrid")
 
 # ---------- Load ----------
-df = pd.read_csv("data/supermarket_sales.csv")
+df = pd.read_csv(DATA / "supermarket_sales.csv")
 print("Raw shape:", df.shape)
 
 # ---------- Clean ----------
@@ -34,11 +35,11 @@ df["month"] = df["date"].dt.month_name()
 df["weekday"] = df["date"].dt.day_name()
 
 print("Clean shape:", df.shape)
-df.to_csv("data/supermarket_sales_clean.csv", index=False)
+df.to_csv(DATA / "supermarket_sales_clean.csv", index=False)
 
 # ---------- Summary stats ----------
 summary = df[["unit_price", "quantity", "sales", "rating"]].describe()
-summary.to_csv("outputs/summary_stats.csv")
+summary.to_csv(OUTPUTS / "summary_stats.csv")
 print(summary)
 
 # ---------- Charts ----------
@@ -51,7 +52,7 @@ plt.title("Total Sales by Product Line")
 plt.xlabel("Total Sales (₹)")
 plt.ylabel("")
 plt.tight_layout()
-plt.savefig("outputs/charts/01_sales_by_product_line.png", dpi=150)
+plt.savefig(CHARTS / "01_sales_by_product_line.png", dpi=150)
 plt.close()
 
 # 2. Sales by branch
@@ -61,7 +62,7 @@ plt.title("Total Sales by Branch")
 plt.ylabel("Total Sales (₹)")
 plt.xticks(rotation=15)
 plt.tight_layout()
-plt.savefig("outputs/charts/02_sales_by_branch.png", dpi=150)
+plt.savefig(CHARTS / "02_sales_by_branch.png", dpi=150)
 plt.close()
 
 # 3. Monthly sales trend
@@ -72,7 +73,7 @@ plt.title("Monthly Sales Trend (2026)")
 plt.ylabel("Total Sales (₹)")
 plt.xlabel("Month")
 plt.tight_layout()
-plt.savefig("outputs/charts/03_monthly_sales_trend.png", dpi=150)
+plt.savefig(CHARTS / "03_monthly_sales_trend.png", dpi=150)
 plt.close()
 
 # 4. Sales by hour of day
@@ -82,7 +83,7 @@ plt.title("Total Sales by Hour of Day")
 plt.xlabel("Hour")
 plt.ylabel("Total Sales (₹)")
 plt.tight_layout()
-plt.savefig("outputs/charts/04_sales_by_hour.png", dpi=150)
+plt.savefig(CHARTS / "04_sales_by_hour.png", dpi=150)
 plt.close()
 
 # 5. Customer type vs spending
@@ -90,7 +91,7 @@ plt.figure(figsize=(6, 5))
 sns.boxplot(data=df, x="customer_type", y="sales")
 plt.title("Spending Distribution: Member vs Normal Customers")
 plt.tight_layout()
-plt.savefig("outputs/charts/05_customer_type_spending.png", dpi=150)
+plt.savefig(CHARTS / "05_customer_type_spending.png", dpi=150)
 plt.close()
 
 # 6. Payment method share
@@ -99,7 +100,7 @@ df["payment_method"].value_counts().plot(kind="pie", autopct="%1.1f%%")
 plt.title("Payment Method Share")
 plt.ylabel("")
 plt.tight_layout()
-plt.savefig("outputs/charts/06_payment_method_share.png", dpi=150)
+plt.savefig(CHARTS / "06_payment_method_share.png", dpi=150)
 plt.close()
 
 # 7. Correlation heatmap
@@ -108,7 +109,7 @@ num_cols = ["unit_price", "quantity", "sales", "rating", "hour"]
 sns.heatmap(df[num_cols].corr(), annot=True, cmap="coolwarm", fmt=".2f")
 plt.title("Correlation Heatmap")
 plt.tight_layout()
-plt.savefig("outputs/charts/07_correlation_heatmap.png", dpi=150)
+plt.savefig(CHARTS / "07_correlation_heatmap.png", dpi=150)
 plt.close()
 
 print("EDA complete. Charts saved to outputs/charts/")

@@ -2,11 +2,14 @@ Sales Prediction Model (Linear Regression)
 -------------------------------------------
 Mean Absolute Error: 54.43
 R^2 Score: 0.891
+Known simulation formula baseline MAE: 0.0002
+Synthetic transaction-value estimation; not future-demand forecasting.
 
-Customer Segmentation (K-Means, k=3)
+Transaction Segmentation (K-Means, k=3)
 -------------------------------------
                 spend   qty  rating
 segment_label                      
 Budget         162.72  3.48    5.94
 High-Value     555.40  8.47    6.65
 Regular        225.55  4.65    8.30
+Invoice-level clusters; dataset has no persistent customer identifier.

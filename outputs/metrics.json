@@ -1,0 +1,31 @@
+{
+  "experiment": "Synthetic transaction-value regression",
+  "test_rows": 200,
+  "mae": 54.428745142880096,
+  "r2": 0.8906183638381627,
+  "simulation_formula_baseline_mae": 0.0001500000000001478,
+  "limitation": "Price and quantity define the simulated target; this is not a forecast.",
+  "segments": [
+    {
+      "segment_label": "Budget",
+      "count": 339,
+      "avg_spend": 162.72,
+      "avg_qty": 3.48,
+      "avg_rating": 5.94
+    },
+    {
+      "segment_label": "High-Value",
+      "count": 336,
+      "avg_spend": 555.4,
+      "avg_qty": 8.47,
+      "avg_rating": 6.65
+    },
+    {
+      "segment_label": "Regular",
+      "count": 325,
+      "avg_spend": 225.55,
+      "avg_qty": 4.65,
+      "avg_rating": 8.3
+    }
+  ]
+}

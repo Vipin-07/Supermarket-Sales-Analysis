@@ -1,199 +1,73 @@
-import nbformat as nbf
+"""Write a readable Jupyter notebook from the same canonical pipeline."""
+from paths import NOTEBOOKS, ROOT, DATA, OUTPUTS
+import json
+import pandas as pd
 
-nb = nbf.v4.new_notebook()
+clean = pd.read_csv(DATA / "supermarket_sales_clean.csv")
+metrics = json.loads((OUTPUTS / "metrics.json").read_text())
+total = clean.sales.sum()
+branch = clean.groupby("branch").sales.sum().idxmax()
+product = clean.groupby("product_line").sales.sum().idxmax()
+hour = int(clean.groupby("hour").sales.sum().idxmax())
+median = clean.groupby("customer_type").sales.median()
+
 cells = []
-
 def md(text):
-    cells.append(nbf.v4.new_markdown_cell(text))
-
+    cells.append({"cell_type": "markdown", "metadata": {}, "source": text.splitlines(keepends=True)})
 def code(text):
-    cells.append(nbf.v4.new_code_cell(text))
+    cells.append({"cell_type": "code", "execution_count": None, "metadata": {}, "outputs": [], "source": text.splitlines(keepends=True)})
+md("""# Supermarket Sales Analysis
+**IBM SkillsBuild Data Analytics with AI Internship, 2026** · Vipin Bhardwaj
 
-md("""# Supermarket Sales Analysis — Data Analytics with AI
-### IBM SkillsBuild | AICTE Academic Internship 2026 — Project Deliverable
-
-**Program:** Data Analytics with AI: Foundation to Implementation
-**Organization:** BharatCares (in collaboration with IBM SkillsBuild)
-
-This notebook covers the full analytics pipeline used in this project:
-1. Data generation / loading
-2. Data cleaning
-3. Exploratory Data Analysis (EDA)
-4. AI-powered insights — sales prediction (Linear Regression) and customer segmentation (K-Means)
-5. Key findings & business recommendations
-""")
-
-code("""import pandas as pd
-import numpy as np
+This notebook explores the same reproducible, synthetic-data pipeline as the source scripts. The data is generated for practice, not collected from an actual retailer.""")
+code("""from pathlib import Path
+import json
+import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
-sns.set_theme(style="whitegrid")
-%matplotlib inline""")
+from IPython.display import display, Image
 
-md("## 1. Load the dataset")
-code("""df = pd.read_csv("../data/supermarket_sales.csv")
-df.head()""")
-
-code("""df.info()""")
-
-md("""## 2. Data Cleaning
-Raw data had a few realistic issues: duplicate rows, inconsistent gender casing, and missing ratings.
-""")
-
-code("""df = df.drop_duplicates()
-df["gender"] = df["gender"].str.title()
-df["rating"] = df["rating"].fillna(df["rating"].median())
-df["date"] = pd.to_datetime(df["date"])
-df["month"] = df["date"].dt.month_name()
-df["weekday"] = df["date"].dt.day_name()
-df.to_csv("../data/supermarket_sales_clean.csv", index=False)
+root = Path.cwd()
+if not (root / 'data').exists():
+    root = root.parent
+assert (root / 'data/supermarket_sales.csv').exists()
+raw = pd.read_csv(root / 'data/supermarket_sales.csv')
+raw.head()""")
+md("## 1. Clean the records\nRemove duplicates, standardize gender labels, fill missing ratings with the median, and derive date attributes.")
+code("""df = raw.drop_duplicates().copy()
+df['gender'] = df['gender'].str.title()
+df['rating'] = df['rating'].fillna(df['rating'].median())
+df['date'] = pd.to_datetime(df['date'])
+df['month'] = df['date'].dt.month_name()
+df['weekday'] = df['date'].dt.day_name()
+print('Raw:', raw.shape, 'Clean:', df.shape)
 df.describe()""")
-
-md("## 3. Exploratory Data Analysis")
-
-md("**3.1 Total sales by product line**")
-code("""order = df.groupby("product_line")["sales"].sum().sort_values(ascending=False).index
-plt.figure(figsize=(8,5))
-sns.barplot(data=df, x="sales", y="product_line", estimator=sum, order=order, errorbar=None)
-plt.title("Total Sales by Product Line")
-plt.xlabel("Total Sales (₹)")
-plt.ylabel("")
-plt.show()""")
-
-md("**3.2 Total sales by branch**")
-code("""plt.figure(figsize=(7,5))
-sns.barplot(data=df, x="branch", y="sales", estimator=sum, errorbar=None)
-plt.title("Total Sales by Branch")
-plt.xticks(rotation=15)
-plt.show()""")
-
-md("**3.3 Monthly sales trend**")
-code("""monthly = df.groupby(df["date"].dt.to_period("M"))["sales"].sum()
-plt.figure(figsize=(8,5))
-monthly.plot(kind="line", marker="o")
-plt.title("Monthly Sales Trend (2026)")
-plt.ylabel("Total Sales (₹)")
-plt.show()""")
-
-md("**3.4 Sales by hour of day**")
-code("""plt.figure(figsize=(8,5))
-sns.barplot(data=df, x="hour", y="sales", estimator=sum, errorbar=None, color="teal")
-plt.title("Total Sales by Hour of Day")
-plt.show()""")
-
-md("**3.5 Member vs Normal customer spending**")
-code("""plt.figure(figsize=(6,5))
-sns.boxplot(data=df, x="customer_type", y="sales")
-plt.title("Spending Distribution: Member vs Normal Customers")
-plt.show()""")
-
-md("**3.6 Payment method share**")
-code("""plt.figure(figsize=(6,6))
-df["payment_method"].value_counts().plot(kind="pie", autopct="%1.1f%%")
-plt.title("Payment Method Share")
-plt.ylabel("")
-plt.show()""")
-
-md("**3.7 Correlation heatmap**")
-code("""num_cols = ["unit_price", "quantity", "sales", "rating", "hour"]
-plt.figure(figsize=(6,5))
-sns.heatmap(df[num_cols].corr(), annot=True, cmap="coolwarm", fmt=".2f")
-plt.title("Correlation Heatmap")
-plt.show()""")
-
-md("""## 4. AI-Powered Insights
-
-### 4.1 Sales Prediction (Linear Regression)
-Predict transaction `sales` value from unit price, quantity, hour, branch, product line, and customer type.
+md("## 2. Exploratory analysis\nThe following totals are calculated from the synthetic transactions.")
+code("""display(df.groupby('branch')['sales'].sum().sort_values(ascending=False).to_frame('total_sales_inr'))
+display(df.groupby('product_line')['sales'].sum().sort_values(ascending=False).to_frame('total_sales_inr'))
+display(df.groupby('customer_type')['sales'].median().to_frame('median_sales_inr'))
+display(df.groupby('hour')['sales'].sum().sort_values(ascending=False).head())
 """)
-
-code("""from sklearn.model_selection import train_test_split
-from sklearn.linear_model import LinearRegression
-from sklearn.metrics import mean_absolute_error, r2_score
-from sklearn.preprocessing import OneHotEncoder, StandardScaler
-from sklearn.compose import ColumnTransformer
-from sklearn.pipeline import Pipeline
-
-features = ["unit_price", "quantity", "hour", "branch", "product_line", "customer_type"]
-X = df[features]
-y = df["sales"]
-
-categorical = ["branch", "product_line", "customer_type"]
-numeric = ["unit_price", "quantity", "hour"]
-
-preprocess = ColumnTransformer([
-    ("num", StandardScaler(), numeric),
-    ("cat", OneHotEncoder(handle_unknown="ignore"), categorical),
-])
-
-model = Pipeline([("prep", preprocess), ("reg", LinearRegression())])
-
-X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
-model.fit(X_train, y_train)
-preds = model.predict(X_test)
-
-mae = mean_absolute_error(y_test, preds)
-r2 = r2_score(y_test, preds)
-print(f"MAE: {mae:.2f}   R2: {r2:.3f}")""")
-
-code("""plt.figure(figsize=(6,6))
-plt.scatter(y_test, preds, alpha=0.5)
-lims = [min(y_test.min(), preds.min()), max(y_test.max(), preds.max())]
-plt.plot(lims, lims, "r--", label="Perfect prediction")
-plt.xlabel("Actual Sales (₹)")
-plt.ylabel("Predicted Sales (₹)")
-plt.title(f"Actual vs Predicted Sales (R² = {r2:.2f})")
-plt.legend()
-plt.show()""")
-
-md("### 4.2 Customer Segmentation (K-Means Clustering)")
-
-code("""cust = df.groupby("invoice_id").agg(
-    spend=("sales", "sum"),
-    qty=("quantity", "sum"),
-    rating=("rating", "mean"),
-).reset_index()
-
-from sklearn.cluster import KMeans
-scaler = StandardScaler()
-X_cluster = scaler.fit_transform(cust[["spend", "qty", "rating"]])
-
-kmeans = KMeans(n_clusters=3, random_state=42, n_init=10)
-cust["segment"] = kmeans.fit_predict(X_cluster)
-
-segment_order = cust.groupby("segment")["spend"].mean().sort_values().index
-label_map = {segment_order[0]: "Budget", segment_order[1]: "Regular", segment_order[2]: "High-Value"}
-cust["segment_label"] = cust["segment"].map(label_map)
-
-cust.groupby("segment_label")[["spend","qty","rating"]].mean().round(2)""")
-
-code("""plt.figure(figsize=(7,6))
-sns.scatterplot(data=cust, x="spend", y="qty", hue="segment_label", palette="Set2", s=60)
-plt.title("Customer Segments (K-Means Clustering)")
-plt.xlabel("Total Spend (₹)")
-plt.ylabel("Total Quantity Purchased")
-plt.show()""")
-
-md("""## 5. Key Findings & Recommendations
-
-**Findings:**
-- Sales are fairly evenly spread across product lines, with **Food and Beverages** and **Electronic Accessories** as top contributors.
-- **Branch B (Mumbai)** generates the highest total sales among the three branches.
-- Sales peak in the **early evening hours**, suggesting after-work/after-school shopping behaviour.
-- **Member** customers show a higher median spend than Normal customers, confirming loyalty programs drive higher basket value.
-- The regression model explains **~89% of the variance** in transaction sales (R² ≈ 0.89), with unit price and quantity as the strongest predictors.
-- Customers cluster into three natural segments — **Budget**, **Regular**, and **High-Value** — with High-Value customers spending over 3x the Budget segment.
-
-**Recommendations:**
-1. Run targeted promotions for the **High-Value segment** (loyalty perks, early access to sales).
-2. Investigate why **Budget segment** ratings are lower — potential service/quality gap to address.
-3. Align staffing and inventory with **peak evening hours** to reduce checkout wait times.
-4. Expand the **Member program** given its clear link to higher spend.
-5. Use the trained regression model as a lightweight tool to forecast expected transaction value for planning purposes.
+code("""for name in ['01_sales_by_product_line.png','02_sales_by_branch.png','03_monthly_sales_trend.png','04_sales_by_hour.png','05_customer_type_spending.png','06_payment_method_share.png','07_correlation_heatmap.png']:
+    display(Image(filename=str(root / 'outputs/charts' / name)))
 """)
+md("## 3. Regression and transaction clustering\nThe pipeline trains a linear model with a fixed 80/20 split and uses K-means on invoice-level spend, quantity and rating. The generated sales value is defined by unit price × quantity × 1.05 (rounded), so the arithmetic baseline is included to avoid misinterpreting model accuracy as forecasting ability. There is no repeat-customer ID; the clusters represent transactions, not tracked individual customers.")
+code("""metrics = json.loads((root / 'outputs/metrics.json').read_text())
+display(pd.DataFrame([{'test rows':metrics['test_rows'],'MAE (INR)':metrics['mae'],'R²':metrics['r2'],'formula baseline MAE':metrics['simulation_formula_baseline_mae']}]))
+display(pd.DataFrame(metrics['segments']))
+for name in ['08_actual_vs_predicted_sales.png','09_transaction_segments.png']:
+    display(Image(filename=str(root / 'outputs/charts' / name)))
+""")
+md(f"""## 4. Findings for the included synthetic dataset
 
-nb['cells'] = cells
-with open("notebooks/Supermarket_Sales_Analysis.ipynb", "w") as f:
-    nbf.write(nb, f)
+- Raw rows: 1,002; cleaned, distinct invoices: 1,000.
+- Total simulated sales: INR {total:,.2f}.
+- Top branch: **{branch}**; top product line: **{product}**.
+- Highest total sales hour: **{hour:02d}:00**.
+- Member median: INR {median['Member']:.2f}; Normal median: INR {median['Normal']:.2f}. Membership does not establish a causal effect.
+- Held-out linear model: MAE INR {metrics['mae']:.2f}; R² {metrics['r2']:.3f}. Formula baseline MAE INR {metrics['simulation_formula_baseline_mae']:.4f}.
 
+These are demonstration results, not measured retailer KPIs, customer-level segmentation, or a future sales forecast. On real, consented data one could test staffing patterns, loyalty hypotheses and repeat-customer cohorts with suitable IDs and time-based validation.""")
+notebook={"cells":cells,"metadata":{"kernelspec":{"display_name":"Python 3","language":"python","name":"python3"},"language_info":{"name":"python","version":"3.12"}},"nbformat":4,"nbformat_minor":4}
+(NOTEBOOKS / "Supermarket_Sales_Analysis.ipynb").write_text(json.dumps(notebook,indent=1,ensure_ascii=False)+"\n",encoding="utf-8")
 print("Notebook created.")
