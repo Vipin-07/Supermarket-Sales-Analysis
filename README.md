@@ -1,185 +1,85 @@
-<div align="center">
+# Supermarket Sales Analysis
 
-# 🛒 Supermarket Sales Analysis
+[![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](https://www.python.org/) [![Analysis CI](https://github.com/Vipin-07/Supermarket-Sales-Analysis/actions/workflows/analysis.yml/badge.svg)](https://github.com/Vipin-07/Supermarket-Sales-Analysis/actions/workflows/analysis.yml)
 
-### 📊 Data Analytics + Machine Learning + AI Insights
+An end-to-end data analytics project by **Vipin Bhardwaj**, completed as part of the IBM SkillsBuild Data Analytics with AI internship, 2026. It demonstrates how to turn synthetic supermarket transaction records into reproducible insights, visualizations and a concise analytical report.
 
-**An end-to-end data analytics project exploring supermarket sales, customer behavior, product performance, and predictive insights.**
+[View notebook](notebooks/Supermarket_Sales_Analysis.ipynb) · [Read project report (PDF)](report/Supermarket_Sales_Analysis_Report.pdf) · [Download source ZIP](https://github.com/Vipin-07/Supermarket-Sales-Analysis/archive/refs/heads/main.zip)
 
-<br>
+## Project at a glance
 
-[![Python](https://img.shields.io/badge/Python-3.x-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
-[![Pandas](https://img.shields.io/badge/Pandas-Data%20Analysis-150458?style=for-the-badge&logo=pandas&logoColor=white)](https://pandas.pydata.org/)
-[![Scikit Learn](https://img.shields.io/badge/Scikit--Learn-Machine%20Learning-F7931E?style=for-the-badge&logo=scikit-learn&logoColor=white)](https://scikit-learn.org/)
-[![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-F37626?style=for-the-badge&logo=jupyter&logoColor=white)](https://jupyter.org/)
-[![Matplotlib](https://img.shields.io/badge/Matplotlib-Visualization-11557C?style=for-the-badge)](https://matplotlib.org/)
-[![Seaborn](https://img.shields.io/badge/Seaborn-Visualization-4C72B0?style=for-the-badge)](https://seaborn.pydata.org/)
+| Metric | Result |
+|---|---:|
+| Raw records | 1,002 |
+| Cleaned, distinct invoices | 1,000 |
+| Simulated sales | ₹315,081.86 |
+| Top branch | Mumbai |
+| Top product line | Food and Beverages |
+| Highest sales hour | 14:00 |
+| Transaction clusters | 3 |
 
-<br>
+The dataset is **synthetic**, generated with a fixed random seed for learning. These figures are not actual retailer performance.
 
-![GitHub repo size](https://img.shields.io/github/repo-size/VipinBhardwaj-07/Supermarket-Sales-Analysis?style=flat-square)
-![GitHub stars](https://img.shields.io/github/stars/VipinBhardwaj-07/Supermarket-Sales-Analysis?style=flat-square)
-![GitHub last commit](https://img.shields.io/github/last-commit/VipinBhardwaj-07/Supermarket-Sales-Analysis?style=flat-square)
+## Visual results
 
-</div>
-
----
-
-## 📌 Table of Contents
-
-- [📖 About the Project](#-about-the-project)
-- [🎯 Project Objectives](#-project-objectives)
-- [✨ Key Highlights](#-key-highlights)
-- [📊 Dataset](#-dataset)
-- [🧰 Tech Stack](#-tech-stack)
-- [🔍 Analysis Performed](#-analysis-performed)
-- [🤖 Machine Learning](#-machine-learning)
-- [📈 Key Results](#-key-results)
-- [📊 Visualizations](#-visualizations)
-- [📁 Project Structure](#-project-structure)
-- [⚙️ Installation & Setup](#️-installation--setup)
-- [🚀 How to Run](#-how-to-run)
-- [📄 Project Report](#-project-report)
-- [🎓 Internship Context](#-internship-context)
-- [👨‍💻 Author](#-author)
-
----
-
-# 📖 About the Project
-
-**Supermarket Sales Analysis** is an end-to-end **Data Analytics with AI** project developed to analyze supermarket transaction data and transform raw sales records into meaningful business insights.
-
-The project follows a complete analytics workflow:
-
-> **Raw Data → Data Cleaning → Exploratory Data Analysis → Visualization → Machine Learning → Customer Segmentation → Business Insights**
-
-The analysis focuses on:
-
-- 🛍️ Product performance
-- 🏪 Branch-wise sales
-- 📅 Sales trends
-- ⏰ Peak shopping hours
-- 👥 Customer behavior
-- 💳 Payment preferences
-- 📈 Sales prediction
-- 🎯 Customer segmentation
-
-The project also demonstrates how **Machine Learning can be integrated into a traditional data analytics workflow**.
-
----
-
-# 🎯 Project Objectives
-
-The main objectives of this project are:
-
-1. Clean and prepare supermarket transaction data.
-2. Perform exploratory data analysis (EDA).
-3. Identify important sales and customer trends.
-4. Visualize business performance through meaningful charts.
-5. Build a machine learning model to predict sales.
-6. Segment customers using K-Means clustering.
-7. Generate actionable business insights.
-8. Present the complete analysis through a Jupyter Notebook and PDF report.
-
----
-
-# ✨ Key Highlights
-
-| Feature | Description |
+| Sales by product line | Sales by branch |
 |---|---|
-| 🧹 Data Cleaning | Duplicate removal, missing-value handling and feature preparation |
-| 📊 EDA | Sales, customers, products, branches and time-based analysis |
-| 📈 Visualization | 9 analytical charts |
-| 🤖 Sales Prediction | Linear Regression |
-| 🎯 Customer Segmentation | K-Means Clustering |
-| 📓 Notebook | Complete executed analysis |
-| 📄 Report | Detailed PDF project report |
-| 🔁 Reproducible | Scripts included to regenerate analysis |
+| ![Sales by product line](outputs/charts/01_sales_by_product_line.png) | ![Sales by branch](outputs/charts/02_sales_by_branch.png) |
+| **Sales by hour** | **Invoice-level segmentation** |
+| ![Sales by hour](outputs/charts/04_sales_by_hour.png) | ![Transaction segments](outputs/charts/09_transaction_segments.png) |
 
----
+[All nine charts](outputs/charts) · [Summary statistics](outputs/summary_stats.csv) · [Model metrics](outputs/metrics.json)
 
-# 📊 Dataset
+## Analysis workflow
 
-The project uses a **synthetically generated supermarket transaction dataset** containing:
+1. Generate or load the synthetic dataset.
+2. Remove duplicates, standardize labels, impute missing ratings and derive date features.
+3. Explore sales by product, branch, month, hour and payment method.
+4. Compare linear regression with an arithmetic baseline, and use K-means to group invoices by spend, quantity and rating.
+5. Export a notebook, charts, metrics and an A4 report.
 
-### Dataset Size
+The regression uses a fixed held-out split (200 rows): **R² = 0.891**, **MAE = ₹54.43**. The arithmetic baseline has MAE of ₹0.00015 because simulated sales are derived from price × quantity × 1.05. This is a demonstration of regression and evaluation, not a forecasting model. The clusters represent transactions, not individual repeat customers.
 
-- **1,000 transactions**
-- Multiple supermarket branches
-- Multiple product categories
-- Member and Normal customers
-- Multiple payment methods
-- Transaction dates and hours
+## Run locally
 
-### Important Features
+Install [Python 3.12](https://www.python.org/downloads/). Clone the repository or download and extract the ZIP.
 
-| Feature | Description |
-|---|---|
-| `invoice_id` | Unique transaction identifier |
-| `branch` | Supermarket branch |
-| `city` | City/location |
-| `customer_type` | Member or Normal |
-| `gender` | Customer gender |
-| `product_line` | Product category |
-| `unit_price` | Price per unit |
-| `quantity` | Quantity purchased |
-| `sales` | Total transaction value |
-| `date` | Transaction date |
-| `hour` | Transaction hour |
-| `payment_method` | Payment method |
-| `rating` | Customer rating |
+```bash
+git clone https://github.com/Vipin-07/Supermarket-Sales-Analysis.git
+cd Supermarket-Sales-Analysis
+python -m venv .venv
+```
 
-> **Note:** The dataset is synthetically generated using `src/generate_data.py` for reproducibility. The project pipeline is designed so that a compatible official dataset can be substituted and analyzed using the same workflow.
+On Windows PowerShell, activate with `.venv\Scripts\Activate.ps1`. On macOS or Linux, use `source .venv/bin/activate`. Then:
 
----
+```bash
+python -m pip install -r requirements.txt
+python run_analysis.py
+python -m unittest discover -s tests
+```
 
-# 🧰 Tech Stack
+To regenerate the original synthetic data, run `python run_analysis.py --regenerate-data`. Results are written to `outputs/`, `notebooks/` and `report/`. For interactive exploration install `requirements-notebook.txt` and run `jupyter notebook`.
 
-### Programming
-
-- 🐍 Python
-
-### Data Analysis
-
-- Pandas
-- NumPy
-
-### Data Visualization
-
-- Matplotlib
-- Seaborn
-
-### Machine Learning
-
-- Scikit-learn
-- Linear Regression
-- K-Means Clustering
-- StandardScaler
-- One-Hot Encoding
-
-### Development & Documentation
-
-- Jupyter Notebook
-- Git
-- GitHub
-- PDF Report
-
----
-
-# 🔍 Analysis Performed
-
-## 1️⃣ Data Cleaning
-
-The dataset was prepared through:
-
-- Duplicate removal
-- Missing-value treatment
-- Date conversion
-- Gender standardization
-- Feature engineering
-- Statistical summary generation
-
-The cleaned dataset is saved as:
+## Repository structure
 
 ```text
-data/supermarket_sales_clean.csv
+.
+├── data/                  # Raw and cleaned synthetic CSVs
+├── src/                   # Data generation, EDA, ML, notebook and report
+├── notebooks/             # Interactive Jupyter analysis
+├── outputs/               # CSV, JSON, text metrics and nine charts
+├── report/                # Five-page PDF report
+├── tests/                 # Reproducibility checks
+├── run_analysis.py        # Pipeline entry point
+└── requirements.txt       # Pinned dependencies
+```
+
+## Tools
+
+Python, pandas, NumPy, Matplotlib, Seaborn, scikit-learn, SciPy, Jupyter and ReportLab.
+
+## Next steps
+
+Real-world validation would use consented transaction data, customer identifiers where appropriate, and time-based evaluation for forecasts. This project intentionally separates synthetic-data findings from real business claims.
+
+**Vipin Bhardwaj** · [GitHub](https://github.com/Vipin-07) · [Portfolio](https://vipin-07.github.io/Vipin-portfolio/)

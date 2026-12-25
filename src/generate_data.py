@@ -11,6 +11,7 @@ Output:
     data/supermarket_sales.csv
 """
 
+from paths import DATA, OUTPUTS, CHARTS
 import numpy as np
 import pandas as pd
 from datetime import datetime, timedelta
@@ -49,11 +50,11 @@ for i in range(1, N_ROWS + 1):
     unit_price = round(np.random.uniform(10, 100), 2)
     quantity = int(np.random.randint(1, 11))
 
-    # Members buy slightly more on average (loyalty effect)
+    # The synthetic generator gives some members an extra unit; this is an assumption, not a measured causal effect.
     if customer_type == "Member":
         quantity = min(10, quantity + np.random.choice([0, 1], p=[0.6, 0.4]))
 
-    tax_rate = 0.05
+    tax_rate = 0.05  # simulation factor, not a statement of applicable tax law
     sales = round(unit_price * quantity * (1 + tax_rate), 2)
 
     order_date = start_date + timedelta(days=int(np.random.randint(0, date_range_days)))
@@ -90,5 +91,5 @@ df.loc[dirty_idx[:5], "rating"] = np.nan
 df.loc[dirty_idx[5:10], "gender"] = df.loc[dirty_idx[5:10], "gender"].str.upper()
 df = pd.concat([df, df.loc[dirty_idx[10:12]]], ignore_index=True)  # duplicate rows
 
-df.to_csv("data/supermarket_sales.csv", index=False)
+df.to_csv(DATA / "supermarket_sales.csv", index=False)
 print(f"Generated {len(df)} rows -> data/supermarket_sales.csv")
