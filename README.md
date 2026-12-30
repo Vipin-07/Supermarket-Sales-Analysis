@@ -82,4 +82,12 @@ Python, pandas, NumPy, Matplotlib, Seaborn, scikit-learn, SciPy, Jupyter and Rep
 
 Real-world validation would use consented transaction data, customer identifiers where appropriate, and time-based evaluation for forecasts. This project intentionally separates synthetic-data findings from real business claims.
 
+## Contribute
+
+Explore the notebook or [help document the synthetic dataset columns and units](https://github.com/Vipin-07/Supermarket-Sales-Analysis/issues/2).
+
+[Contribution guide](CONTRIBUTING.md) · [Open issues](https://github.com/Vipin-07/Supermarket-Sales-Analysis/issues)
+
+If this project has been useful to you, consider starring it on GitHub. Feedback and thoughtful contributions are welcome.
+
 **Vipin Bhardwaj** · [GitHub](https://github.com/Vipin-07) · [Portfolio](https://vipin-07.github.io/Vipin-portfolio/)
